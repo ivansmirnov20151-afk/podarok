@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым годом 2027! Для любимой семьи от Вани</title>
+    <!-- Подключение красивых кириллических шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Marck+Script&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Базовые стили и шрифты */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #0f2e3a 0%, #071923 45%, #02080d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8fafc;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Marck Script', cursive;
+        }
+
+        /* Золотое свечение для заголовков */
+        .gold-glow {
+            color: #fde68a;
+            text-shadow: 
+                0 0 15px rgba(245, 158, 11, 0.55),
+                0 0 35px rgba(217, 119, 6, 0.35),
+                0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Градиентный золотой текст */
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #fff3c4 0%, #f59e0b 50%, #fde68a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Стеклянная карточка (Glassmorphism) */
+        .glass-card {
+            background: rgba(10, 28, 38, 0.58);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Анимация гирлянды */
+        .garland-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+            z-index: 20;
+            overflow: hidden;
+        }
+
+        .bulb {
+            width: 12px;
+            height: 16px;
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            top: -2px;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 3px;
+            width: 6px;
+            height: 5px;
+            background: #1e293b;
+            border-radius: 2px;
+        }
+
+        .bulb-gold { background: #fde047; box-shadow: 0 0 12px #facc15, 0 0 24px rgba(250, 204, 21, 0.6); }
+        .bulb-red { background: #f87171; box-shadow: 0 0 12px #ef4444, 0 0 24px rgba(239, 68, 68, 0.6); }
+        .bulb-emerald { background: #34d399; box-shadow: 0 0 12px #10b981, 0 0 24px rgba(16, 185, 129, 0.6); }
+        .bulb-blue { background: #60a5fa; box-shadow: 0 0 12px #3b82f6, 0 0 24px rgba(59, 130, 246, 0.6); }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Мерцающие фоновые звезды */
+        .star {
+            position: fixed;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: starTwinkle var(--duration, 3s) infinite ease-in-out;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.8); }
+            50% { opacity: 0.9; transform: scale(1.2); }
+        }
+
+        /* Праздничная кнопка */
+        .festive-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            box-shadow: 
+                0 10px 25px -5px rgba(245, 158, 11, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .festive-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                0 15px 30px -5px rgba(245, 158, 11, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .festive-btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .festive-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -60%; }
+            25% { left: 130%; }
+            100% { left: 130%; }
+        }
+
+        /* Появление карточки */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Тряска поля ввода при ошибке кода */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Канвас для снега и фейерверков */
+        #fx-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 selection:bg-amber-400 selection:text-slate-900">
+
+    <!-- Фоновые звезды -->
+    <div id="stars-layer"></div>
+
+    <!-- Новогодняя гирлянда сверху -->
+    <div class="garland-container" aria-hidden="true" id="garland"></div>
+
+    <!-- Канвас для снега и фейерверков -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Основной контейнер -->
+    <main class="relative z-30 w-full max-w-2xl mx-auto my-8 sm:my-10">
+
+        <!-- =====================================================
+             ЭКРАН 1: ВХОД ПО СЕКРЕТНОМУ КОДУ
+        ====================================================== -->
+        <section id="login-screen" class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden animate-pop-in">
+            <!-- Декоративные уголки -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-300/40 rounded-tl-xl pointer-events-none"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-300/40 rounded-tr-xl pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-300/40 rounded-bl-xl pointer-events-none"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-300/40 rounded-br-xl pointer-events-none"></div>
+
+            <!-- Иконка -->
+            <div class="float-slow inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/10 border border-amber-300/30 mb-4 shadow-inner">
+                <span class="text-3xl">🎁</span>
+            </div>
+
+            <p class="text-amber-300/90 uppercase tracking-[0.22em] text-xs font-semibold mb-2">
+                С Новым 2027 годом!
+            </p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold gold-glow mb-3">
+                Секретная открытка <span class="gold-text-gradient">для семьи</span>
+            </h1>
+            <p class="text-slate-200/85 text-sm sm:text-base max-w-md mx-auto mb-6">
+                Введите своё имя, чтобы открыть персональное новогоднее поздравление от Вани
+            </p>
+
+            <!-- Форма ввода имени в стиле тёмного жидкого стекла -->
+            <form id="code-form" class="max-w-sm mx-auto space-y-3.5">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="code-input" 
+                        placeholder="Введите ваше имя..."
+                        autocomplete="off"
+                        class="w-full px-5 py-4 rounded-2xl bg-slate-900/55 backdrop-blur-xl border border-amber-300/35 text-center text-lg font-medium tracking-wide text-amber-100 placeholder-slate-400/75 shadow-inner focus:outline-none focus:border-amber-300 focus:ring-2 focus:ring-amber-300/30 transition"
+                    >
+                </div>
+                <p id="error-msg" class="text-amber-200/95 bg-amber-500/10 border border-amber-300/25 rounded-2xl px-4 py-3 text-xs sm:text-sm hidden leading-relaxed">
+                    ✨ Для этого имени пока нет открытки. Попробуйте ввести своё имя ещё раз — возможно, вы указали его немного иначе!
+                </p>
+                <button type="submit" class="festive-btn w-full text-slate-950 font-semibold px-6 py-3.5 rounded-2xl text-base cursor-pointer">
+                    Открыть поздравление ✨
+                </button>
+            </form>
+        </section>
+
+        <!-- =====================================================
+             ЭКРАН 2: ПЕРСОНАЛЬНОЕ ПОЗДРАВЛЕНИЕ
+        ====================================================== -->
+        <section id="greeting-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+            <!-- Декоративные уголки -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-300/40 rounded-tl-xl pointer-events-none"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-300/40 rounded-tr-xl pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-300/40 rounded-bl-xl pointer-events-none"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-300/40 rounded-br-xl pointer-events-none"></div>
+
+            <!-- Верхняя панель навигации -->
+            <div class="flex items-center justify-between mb-6 text-xs sm:text-sm">
+                <button type="button" onclick="backToLogin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-amber-300/25 text-amber-100 transition cursor-pointer">
+                    <span>←</span>
+                    <span>Выйти / Ввести другое имя</span>
+                </button>
+            </form>
+
+            <!-- Быстрый выбор с подсказками кодов -->
+            <div class="mt-8 pt-6 border-t border-amber-300/20">
+                <p class="text-xs uppercase tracking-widest text-amber-200/75 mb-4">
+                    Или нажмите на своё имя (подсказка кодов):
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button type="button" onclick="openGreeting('mom')" class="px-3 py-3 rounded-2xl bg-white/5 hover:bg-amber-400/15 border border-amber-300/25 hover:border-amber-300/60 transition flex flex-col items-center gap-1 cursor-pointer">
+                        <span class="text-xl">🌷</span>
+                        <span class="text-sm font-medium text-amber-100">Мама Люда</span>
+                        <span class="text-[11px] text-amber-300/70">код: 1111</span>
+                    </button>
+                    <button type="button" onclick="openGreeting('dad')" class="px-3 py-3 rounded-2xl bg-white/5 hover:bg-amber-400/15 border border-amber-300/25 hover:border-amber-300/60 transition flex flex-col items-center gap-1 cursor-pointer">
+                        <span class="text-xl">⭐</span>
+                        <span class="text-sm font-medium text-amber-100">Папа Влад</span>
+                        <span class="text-[11px] text-amber-300/70">код: 2222</span>
+                    </button>
+                    <button type="button" onclick="openGreeting('grandma')" class="px-3 py-3 rounded-2xl bg-white/5 hover:bg-amber-400/15 border border-amber-300/25 hover:border-amber-300/60 transition flex flex-col items-center gap-1 cursor-pointer">
+                        <span class="text-xl">🕊️</span>
+                        <span class="text-sm font-medium text-amber-100">Бабуля Ира</span>
+                        <span class="text-[11px] text-amber-300/70">код: 3333</span>
+                    </button>
+                    <button type="button" onclick="openGreeting('brother')" class="px-3 py-3 rounded-2xl bg-white/5 hover:bg-amber-400/15 border border-amber-300/25 hover:border-amber-300/60 transition flex flex-col items-center gap-1 cursor-pointer">
+                        <span class="text-xl">🔥</span>
+                        <span class="text-sm font-medium text-amber-100">Тимур</span>
+                        <span class="text-[11px] text-amber-300/70">код: 4444</span>
+                    </button>
+                </div>
+
+                <!-- Кнопка «Открыть все поздравления» -->
+                <button type="button" onclick="openAllGreetings()" class="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm text-amber-200/90 hover:text-amber-100 underline underline-offset-4 decoration-amber-300/50 cursor-pointer transition">
+                    <span>🎄</span>
+                    <span>Открыть все поздравления сразу</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ЭКРАН 2: ПЕРСОНАЛЬНОЕ ПОЗДРАВЛЕНИЕ
+        ====================================================== -->
+        <section id="greeting-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+            <!-- Декоративные уголки -->
+            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-300/40 rounded-tl-xl pointer-events-none"></div>
+            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-300/40 rounded-tr-xl pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-300/40 rounded-bl-xl pointer-events-none"></div>
+            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-300/40 rounded-br-xl pointer-events-none"></div>
+
+            <!-- Верхняя панель навигации -->
+            <div class="flex items-center justify-between mb-6 text-xs sm:text-sm">
+                <button type="button" onclick="backToLogin()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-amber-300/25 text-amber-100 transition cursor-pointer">
+                    <span>←</span>
+                    <span>Ввести другой код</span>
+                </button>
+                <span id="card-badge" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 font-medium">
+                    2027
+                </span>
+            </div>
+
+            <!-- Контейнер для одного или всех поздравлений -->
+            <div id="greeting-content"></div>
+
+            <!-- Общие кнопки действий -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" id="firework-btn" class="festive-btn text-slate-950 font-semibold px-7 py-3.5 rounded-full text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                    <span>🎆</span>
+                    <span>Запустить салют!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Подпись снизу -->
+        <p class="text-center text-slate-400/70 text-xs mt-5">
+            С Новым 2027 годом! Кликни в любом месте экрана, чтобы запустить фейерверк ✨
+        </p>
+    </main>
+
+    <script>
+        /* =========================================================
+           1. БАЗА ПОЗДРАВЛЕНИЙ И СЕКРЕТНЫХ КОДОВ
+        ========================================================= */
+        const greetingsData = {
+            mom: {
+                key: 'mom',
+                icon: '🌷',
+                badge: 'Для самой лучшей мамы',
+                subtitle: 'С Новым 2027 годом!',
+                title: 'Любимая мама Люда!',
+                paragraphs: [
+                    'Родная моя, поздравляю тебя с Новым 2027 годом! Спасибо тебе за твою бесконечную доброту, нежность, терпение и за тот невероятный уют, который ты создаешь каждый день.',
+                    'Пусть в новом году у тебя будет как можно больше спокойных, радостных дней, крепкого здоровья и поводов для самой искренней улыбки. Береги себя, а я всегда буду рядом, чтобы поддержать и порадовать тебя.',
+                    'Пусть каждый день 2027 года согревает тебя теплом, заботой близких и приятными сюрпризами!'
+                ],
+                toast: 'За твоё здоровье, мамочка, за твою добрую душу и за то, чтобы твои глаза всегда светились от счастья! 🥂🌷'
+            },
+            dad: {
+                key: 'dad',
+                icon: '⭐',
+                badge: 'Для лучшего папы',
+                subtitle: 'С Новым 2027 годом!',
+                title: 'Дорогой папа Влад!',
+                paragraphs: [
+                    'Пап, от всей души поздравляю тебя с Новым 2027 годом! Спасибо тебе за твою мудрость, надежное плечо, силу духа и поддержку, на которую всегда можно положиться.',
+                    'Желаю тебе богатырского здоровья, неиссякаемой энергии, бодрости и новых больших побед! Пусть все задуманные дела решаются легко, работа приносит удовольствие, а дома всегда ждут уют и спокойствие.',
+                    'Пусть 2027 год будет по-настоящему сильным, удачным и щедрым на хорошие новости!'
+                ],
+                toast: 'За твои силы, папа, за твой характер и за то, чтобы всё в этом году получалось именно так, как ты задумал! 🥂🔥'
+            },
+            grandma: {
+                key: 'grandma',
+                icon: '🕊️',
+                badge: 'Для дорогой бабушки',
+                subtitle: 'С Новым 2027 годом!',
+                title: 'Любимая бабуля Ира!',
+                paragraphs: [
+                    'Моя хорошая, нежная бабушка Ира, поздравляю тебя с Новым 2027 годом! Ты — наш главный хранитель тепла, доброты и семейного уюта.',
+                    'От всего сердца желаю тебе самого крепкого здоровья, душевного спокойствия, легкости на сердце и долгих-долгих счастливых лет жизни! Пусть ничего не тревожит, а каждый новый день приносит только добрые вести и радость.',
+                    'Мы тебя очень сильно любим, ценим и бесконечно благодарим за твою ласку и заботу!'
+                ],
+                toast: 'За твоё крепкое здоровье, бабуля Ира, за мир в душе и за долгие, светлые, счастливые годы рядом с нами! 🥂❤️'
+            },
+            brother: {
+                key: 'brother',
+                icon: '🔥',
+                badge: 'Для лучшего брата',
+                subtitle: 'С Новым 2027 годом!',
+                title: 'Братишка Тимур!',
+                paragraphs: [
+                    'Тимур, от всей души поздравляю тебя с Новым 2027 годом! Пусть этот год станет для тебя временем по-настоящему крутых побед, ярких открытий и больших свершений.',
+                    'Желаю тебе железного здоровья, неиссякаемой энергии и удачи во всех начинаниях. Пусть рядом всегда будут надежные, верные люди, готовые поддержать любую идею, а каждый день приносит повод для гордости.',
+                    'Не бойся ставить самые смелые цели — я в тебя верю и знаю, что тебе всё по плечу! Пусть задуманное сбывается легко и красиво.'
+                ],
+                toast: 'Пусть 2027 год будет как мощный салют: ярко, масштабно и только с красивыми моментами! Ура, брат! 🥂🎆'
+            }
+        };
+        // Карта имён (без учёта регистра и лишних пробелов)
+        const nameMap = {
+            'люда': 'mom',
+            'людмила': 'mom',
+            'мама': 'mom',
+            'мамочка': 'mom',
+            'влад': 'dad',
+            'владислав': 'dad',
+            'папа': 'dad',
+            'папочка': 'dad',
+            'ира': 'grandma',
+            'ирина': 'grandma',
+            'бабушка': 'grandma',
+            'бабуля': 'grandma',
+            'тимур': 'brother',
+            'брат': 'brother'
+        };
+
+        /* =========================================================
+           2. ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ЭКРАНОВ
+        ========================================================= */
+        const loginScreen = document.getElementById('login-screen');
+        const greetingScreen = document.getElementById('greeting-screen');
+        const greetingContent = document.getElementById('greeting-content');
+        const cardBadge = document.getElementById('card-badge');
+        const codeForm = document.getElementById('code-form');
+        const codeInput = document.getElementById('code-input');
+        const errorMsg = document.getElementById('error-msg');
+        const fireworkBtn = document.getElementById('firework-btn');
+
+        function renderCardHTML(data) {
+            const paragraphsHTML = data.paragraphs
+                .map(p => `<p>${p}</p>`)
+                .join('');
+
+            return `
+                <div class="animate-pop-in">
+                    <div class="float-slow inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-400/10 border border-amber-300/30 mb-5 shadow-inner">
+                        <span class="text-3xl sm:text-4xl">${data.icon}</span>
+                    </div>
+
+                    <p class="text-amber-300/90 uppercase tracking-[0.25em] text-xs sm:text-sm font-semibold mb-2">
+                        ${data.subtitle}
+                    </p>
+
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold gold-glow leading-tight mb-6">
+                        <span class="gold-text-gradient">${data.title}</span>
+                    </h2>
+
+                    <div class="flex items-center justify-center gap-3 mb-7">
+                        <span class="h-px w-12 sm:w-20 bg-gradient-to-r from-transparent to-amber-300/60"></span>
+                        <span class="text-amber-300 text-lg">✦</span>
+                        <span class="h-px w-12 sm:w-20 bg-gradient-to-l from-transparent to-amber-300/60"></span>
+                    </div>
+
+                    <div class="space-y-4 text-slate-100/95 text-base sm:text-lg leading-relaxed font-light max-w-xl mx-auto">
+                        ${paragraphsHTML}
+                    </div>
+
+                    <div class="mt-6 rounded-2xl bg-amber-500/10 border border-amber-300/30 p-4 text-sm sm:text-base text-amber-100/95 max-w-xl mx-auto">
+                        ${data.toast}
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-amber-300/20 flex flex-col items-center">
+                        <p class="font-handwriting text-3xl sm:text-4xl text-amber-200 tracking-wide">
+                            С любовью, ваш Ваня <span class="text-red-400 not-italic text-2xl sm:text-3xl align-middle">❤️</span>
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openGreeting(key) {
+            const data = greetingsData[key];
+            if (!data) return;
+
+            cardBadge.textContent = data.badge;
+            greetingContent.innerHTML = renderCardHTML(data);
+
+            loginScreen.classList.add('hidden');
+            greetingScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Запускаем приветственный салют
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => launchFirework(), i * 260);
+            }
+        }
+
+        function openAllGreetings() {
+            cardBadge.textContent = 'Все поздравления семьи';
+            const keys = ['mom', 'dad', 'grandma', 'brother'];
+            greetingContent.innerHTML = keys
+                .map((k, idx) => `
+                    <div class="${idx > 0 ? 'mt-12 pt-10 border-t-2 border-dashed border-amber-300/25' : ''}">
+                        ${renderCardHTML(greetingsData[k])}
+                    </div>
+                `)
+                .join('');
+
+            loginScreen.classList.add('hidden');
+            greetingScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => launchFirework(), i * 240);
+            }
+        }
+
+        function backToLogin() {
+            greetingScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            codeInput.value = '';
+            errorMsg.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Обработка формы ввода имени
+        codeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const raw = codeInput.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const matchedKey = nameMap[raw];
+
+            if (matchedKey) {
+                errorMsg.classList.add('hidden');
+                openGreeting(matchedKey);
+            } else {
+                errorMsg.classList.remove('hidden');
+                codeInput.classList.remove('animate-shake');
+                void codeInput.offsetWidth; // перезапуск анимации
+                codeInput.classList.add('animate-shake');
+            }
+        });
+
+        // Кнопка салюта внутри открытки
+        fireworkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => launchFirework(), i * 220);
+            }
+        });
+
+        /* =========================================================
+           3. ГИРЛЯНДА И ЗВЕЗДЫ
+        ========================================================= */
+        function createGarland() {
+            const garland = document.getElementById('garland');
+            const colors = ['bulb-gold', 'bulb-red', 'bulb-emerald', 'bulb-blue'];
+            const count = Math.max(12, Math.floor(window.innerWidth / 55));
+            garland.innerHTML = '';
+
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                bulb.style.animationDelay = `${(i % 4) * 0.45}s`;
+                garland.appendChild(bulb);
+            }
+        }
+
+        function createStars() {
+            const layer = document.getElementById('stars-layer');
+            layer.innerHTML = '';
+            for (let i = 0; i < 45; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 85}%`;
+                star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                layer.appendChild(star);
+            }
+        }
+
+        /* =========================================================
+           4. СНЕГОПАД И ФЕЙЕРВЕРКИ НА CANVAS
+        ========================================================= */
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const snowflakes = [];
+        const particles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            createGarland();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        class Snowflake {
+            constructor() { this.reset(true); }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -10;
+                this.radius = Math.random() * 2.8 + 0.8;
+                this.speedY = Math.random() * 1.1 + 0.4;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.opacity = Math.random() * 0.65 + 0.25;
+                this.sway = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.sway += 0.015;
+                this.x += this.speedX + Math.sin(this.sway) * 0.35;
+                this.y += this.speedY;
+                if (this.y > height + 10 || this.x < -10 || this.x > width + 10) this.reset(false);
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5.5 + 1.5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.08;
+                this.friction = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.018 + 0.01;
+                this.size = Math.random() * 2.5 + 1.5;
+            }
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.alpha, 0);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const fireworkColors = ['#fde047', '#fbbf24', '#34d399', '#60a5fa', '#f87171', '#f472b6', '#ffffff'];
+
+        function launchFirework(x, y) {
+            const targetX = x !== undefined ? x : Math.random() * (width * 0.75) + width * 0.125;
+            const targetY = y !== undefined ? y : Math.random() * (height * 0.45) + height * 0.12;
+            const c1 = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            const c2 = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            for (let i = 0; i < 46; i++) {
+                particles.push(new Particle(targetX, targetY, i % 2 === 0 ? c1 : c2));
+            }
+        }
+
+        const snowCount = Math.min(85, Math.floor(window.innerWidth / 12));
+        for (let i = 0; i < snowCount; i++) snowflakes.push(new Snowflake());
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (const f of snowflakes) { f.update(); f.draw(); }
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // Салют по клику в любом месте экрана
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
+                launchFirework(e.clientX, e.clientY);
+            }
+        });
+
+        window.onload = function () {
+            createGarland();
+            createStars();
+            animate();
+        };
+    </script>
+</body>
+</html>
