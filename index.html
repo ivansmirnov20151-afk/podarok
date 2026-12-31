@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>С Новым 2027 годом! От Вани</title>
+    <style>
+        /* =========================================================
+           1. БАЗОВЫЕ СТИЛИ И ПЕРЕМЕННЫЕ (MOBILE-FIRST)
+        ========================================================= */
+        :root {
+            --bg-top: #0c2633;
+            --bg-mid: #061620;
+            --bg-bottom: #02080d;
+            --glass-bg: rgba(12, 32, 46, 0.56);
+            --glass-border: rgba(253, 224, 71, 0.28);
+            --glass-highlight: rgba(255, 255, 255, 0.14);
+            --gold-1: #fff6d1;
+            --gold-2: #f59e0b;
+            --gold-3: #fde047;
+            --text-main: #f8fafc;
+            --text-muted: rgba(226, 232, 240, 0.78);
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background: radial-gradient(circle at 50% 0%, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: max(48px, env(safe-area-inset-top) + 32px) clamp(14px, 4vw, 24px) max(24px, env(safe-area-inset-bottom) + 16px);
+            position: relative;
+        }
+
+        /* =========================================================
+           2. ФОНОВЫЕ ЗВЁЗДЫ, ГИРЛЯНДА И CANVAS
+        ========================================================= */
+        #stars-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            opacity: 0;
+            animation: starTwinkle var(--dur, 3s) ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.8); }
+            50% { opacity: 0.85; transform: scale(1.25); }
+        }
+
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 36px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            pointer-events: none;
+            z-index: 20;
+            padding: 0 4px;
+            overflow: hidden;
+        }
+
+        .garland::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(148, 163, 184, 0.35);
+        }
+
+        .bulb {
+            width: 10px;
+            height: 14px;
+            border-radius: 50% 50% 45% 45%;
+            margin-top: 2px;
+            position: relative;
+            animation: bulbGlow 2s ease-in-out infinite alternate;
+        }
+
+        .bulb::before {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 6px;
+            height: 4px;
+            border-radius: 2px;
+            background: #1e293b;
+        }
+
+        .bulb-gold    { background: #fde047; box-shadow: 0 0 10px #facc15, 0 0 22px rgba(250, 204, 21, 0.55); }
+        .bulb-red     { background: #f87171; box-shadow: 0 0 10px #ef4444, 0 0 22px rgba(239, 68, 68, 0.55); }
+        .bulb-emerald { background: #34d399; box-shadow: 0 0 10px #10b981, 0 0 22px rgba(16, 185, 129, 0.55); }
+        .bulb-blue    { background: #60a5fa; box-shadow: 0 0 10px #3b82f6, 0 0 22px rgba(59, 130, 246, 0.55); }
+
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* =========================================================
+           3. КАРТОЧКА (ТЁМНОЕ ЖИДКОЕ СТЕКЛО / LIQUID GLASS)
+        ========================================================= */
+        .app-shell {
+            position: relative;
+            z-index: 30;
+            width: 100%;
+            max-width: 520px;
+            margin: auto 0;
+        }
+
+        .glass-card {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: clamp(24px, 6vw, 42px) clamp(18px, 5vw, 34px);
+            box-shadow:
+                0 28px 60px -16px rgba(0, 0, 0, 0.78),
+                inset 0 1px 0 var(--glass-highlight),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Декоративные уголки */
+        .corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: rgba(253, 224, 71, 0.35);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .corner-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; border-top-left-radius: 10px; }
+        .corner-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; border-top-right-radius: 10px; }
+        .corner-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
+        .corner-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: cardReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(60px, 16vw, 76px);
+            height: clamp(60px, 16vw, 76px);
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(253, 224, 71, 0.22), rgba(245, 158, 11, 0.06));
+            border: 1px solid rgba(253, 224, 71, 0.35);
+            font-size: clamp(28px, 8vw, 36px);
+            margin-bottom: 16px;
+            box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.2);
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .eyebrow {
+            font-size: clamp(11px, 3vw, 12px);
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(253, 230, 138, 0.9);
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-family: var(--font-serif);
+            font-size: clamp(26px, 7.2vw, 38px);
+            line-height: 1.18;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 52%, var(--gold-3) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 14px rgba(245, 158, 11, 0.35));
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: clamp(14px, 3.8vw, 16px);
+            line-height: 1.5;
+            color: var(--text-muted);
+            max-width: 360px;
+            margin: 0 auto 24px;
+        }
+
+        /* =========================================================
+           4. ФОРМА ВВОДА ИМЕНИ (УДОБНАЯ ДЛЯ ПАЛЬЦА, БЕЗ ЗУМА iOS)
+        ========================================================= */
+        .entry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+        }
+
+        .name-input {
+            width: 100%;
+            min-height: 52px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(253, 224, 71, 0.34);
+            background: rgba(6, 18, 28, 0.62);
+            color: #fef3c7;
+            font-family: var(--font-sans);
+            font-size: 16px; /* >= 16px отключает авто-зум в iOS Safari */
+            font-weight: 500;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .name-input::placeholder {
+            color: rgba(203, 213, 225, 0.55);
+            font-weight: 400;
+        }
+
+        .name-input:focus {
+            border-color: #fde047;
+            background: rgba(8, 24, 36, 0.78);
+            box-shadow:
+                0 0 0 3px rgba(253, 224, 71, 0.2),
+                inset 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .error-box {
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.3);
+            color: #fef3c7;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* =========================================================
+           5. КНОПКИ (MIN-HEIGHT 50–52px ДЛЯ ТЕЛЕФОНА)
+        ========================================================= */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 52px;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+            color: #09131c;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            box-shadow:
+                0 12px 26px -8px rgba(245, 158, 11, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55);
+            transition: transform 0.18s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -65%;
+            width: 42%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+            transform: rotate(24deg);
+            animation: btnShine 4.2s infinite;
+        }
+
+        @keyframes btnShine {
+            0% { left: -65%; }
+            28% { left: 135%; }
+            100% { left: 135%; }
+        }
+
+        .btn-secondary {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(253, 224, 71, 0.28);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fef3c7;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.18s ease;
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* =========================================================
+           6. ВНУТРЕННЕЕ СОДЕРЖИМОЕ ОТКРЫТКИ
+        ========================================================= */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px auto 22px;
+            max-width: 240px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.55), transparent);
+        }
+
+        .divider-star {
+            color: #fde047;
+            font-size: 15px;
+        }
+
+        .greeting-text {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: clamp(15px, 4vw, 17px);
+            line-height: 1.62;
+            color: rgba(241, 245, 249, 0.94);
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .toast-box {
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.28);
+            color: #fef3c7;
+            font-size: clamp(14px, 3.8vw, 15.5px);
+            line-height: 1.52;
+            margin-bottom: 22px;
+        }
+
+        .signature {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(20px, 5.4vw, 24px);
+            color: #fde68a;
+            padding-top: 16px;
+            border-top: 1px solid rgba(253, 224, 71, 0.2);
+            margin-bottom: 22px;
+        }
+
+        .actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-hint {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(203, 213, 225, 0.55);
+            margin-top: 16px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Мерцающие звёзды -->
+    <div id="stars-layer" aria-hidden="true"></div>
+
+    <!-- Новогодняя гирлянда -->
+    <div id="garland" class="garland" aria-hidden="true"></div>
+
+    <!-- Канвас для снегопада и салюта -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <main class="app-shell">
+        <!-- =====================================================
+             ЭКРАН 1: ВВОД ИМЕНИ (БЕЗ КОДОВ И ПОДСКАЗОК)
+        ====================================================== -->
+        <section id="entry-screen" class="glass-card fade-in">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <div class="icon-badge">🎄</div>
+            <p class="eyebrow">Волшебное поздравление</p>
+            <h1 class="title">С Новым 2027 годом!</h1>
+            <p class="subtitle">Введи своё имя, чтобы открыть личную открытку от Вани</p>
+
+            <form id="name-form" class="entry-form" novalidate>
+                <input
+                    id="name-input"
+                    class="name-input"
+                    type="text"
+                    name="recipient"
+                    placeholder="Напиши своё имя..."
+                    autocomplete="off"
+                    autocapitalize="words"
+                    spellcheck="false"
+                    enterkeyhint="go"
+                >
+                <p id="error-box" class="error-box hidden" role="alert">
+                    Хм, не нашёл такого имени. Попробуй ввести имя так, как я тебя называю ✨
+                </p>
+                <button type="submit" class="btn-primary">
+                    Открыть открытку ✨
+                </button>
+            </form>
+        </section>
+
+        <!-- =====================================================
+             ЭКРАН 2: ПЕРСОНАЛЬНАЯ ОТКРЫТКА
+        ====================================================== -->
+        <section id="card-screen" class="glass-card hidden">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <div id="card-icon" class="icon-badge">🎁</div>
+            <p class="eyebrow">С Новым 2027 годом!</p>
+            <h2 id="card-title" class="title"></h2>
+
+            <div class="divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <span class="divider-star">✦</span>
+                <span class="divider-line"></span>
+            </div>
+
+            <div id="card-text" class="greeting-text"></div>
+            <div id="card-toast" class="toast-box"></div>
+            <p class="signature">С любовью, ваш Ваня ❤️</p>
+
+            <div class="actions-stack">
+                <button type="button" id="firework-btn" class="btn-primary">
+                    Запустить салют 🎆
+                </button>
+                <button type="button" id="back-btn" class="btn-secondary">
+                    Ввести другое имя
+                </button>
+            </div>
+        </section>
+
+        <p class="footer-hint">Коснись экрана в любом месте, чтобы запустить салют ✨</p>
+    </main>
+
+    <script>
+        /* =========================================================
+           1. ДАННЫЕ ПЕРСОНАЛЬНЫХ ПОЗДРАВЛЕНИЙ
+        ========================================================= */
+        const greetings = {
+            mom: {
+                icon: '🌷',
+                title: 'Любимая мама Люда!',
+                paragraphs: [
+                    'Родная моя, поздравляю тебя с Новым 2027 годом! Спасибо тебе за бесконечную доброту, терпение, заботу и за то невероятное тепло, которое ты даришь нам каждый день.',
+                    'Пусть новый год принесёт тебе крепкое здоровье, спокойствие на душе и как можно больше радостных мгновений. Береги себя — а я всегда рядом, чтобы поддержать и порадовать тебя!'
+                ],
+                toast: 'За твоё здоровье, мамочка, и за то, чтобы твои глаза всегда светились от счастья! 🥂🌷'
+            },
+            dad: {
+                icon: '⭐',
+                title: 'Дорогой папа Влад!',
+                paragraphs: [
+                    'Пап, от всей души поздравляю тебя с Новым 2027 годом! Спасибо тебе за мудрость, силу духа и надёжное плечо, на которое всегда можно опереться.',
+                    'Желаю тебе богатырского здоровья, бодрости, неиссякаемой энергии и новых больших побед! Пусть все дела складываются легко, а дома всегда ждут уют, тепло и спокойствие.'
+                ],
+                toast: 'За твои силы, папа, и за то, чтобы в 2027 году всё получалось именно так, как ты задумал! 🥂🔥'
+            },
+            grandma: {
+                icon: '🕊️',
+                title: 'Любимая бабуля Ира!',
+                paragraphs: [
+                    'Моя дорогая бабушка Ира, поздравляю тебя с Новым 2027 годом! Ты — главный хранитель нашего семейного тепла, доброты и уюта.',
+                    'От всего сердца желаю тебе крепкого здоровья, лёгкости на сердце, душевного покоя и долгих-долгих счастливых лет! Мы тебя очень сильно любим, ценим и бесконечно благодарим за твою ласку.'
+                ],
+                toast: 'За твоё крепкое здоровье, бабуля Ира, за мир в душе и светлые, радостные дни рядом с нами! 🥂❤️'
+            },
+            brother: {
+                icon: '🔥',
+                title: 'Братишка Тимур!',
+                paragraphs: [
+                    'Тимур, от всей души поздравляю тебя с Новым 2027 годом! Пусть этот год станет для тебя временем крутых побед, ярких открытий и больших свершений.',
+                    'Желаю тебе железного здоровья, неиссякаемой энергии и удачи во всех начинаниях. Пусть рядом будут верные люди, а каждая смелая цель оказывается тебе по плечу — я в тебя верю!'
+                ],
+                toast: 'Пусть 2027 год будет как мощный салют: ярко, масштабно и только с крутыми моментами! Ура, брат! 🥂🎆'
+            }
+        };
+
+        // Соответствие допустимых имён (в нижнем регистре)
+        const nameToKey = {
+            'люда': 'mom',
+            'людмила': 'mom',
+            'мама': 'mom',
+            'мама люда': 'mom',
+            'влад': 'dad',
+            'владислав': 'dad',
+            'папа': 'dad',
+            'папа влад': 'dad',
+            'ира': 'grandma',
+            'ирина': 'grandma',
+            'бабуля': 'grandma',
+            'бабушка': 'grandma',
+            'бабуля ира': 'grandma',
+            'бабушка ира': 'grandma',
+            'тимур': 'brother',
+            'брат': 'brother',
+            'тимурка': 'brother',
+            'брат тимур': 'brother'
+        };
+
+        /* =========================================================
+           2. ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ЭКРАНОВ
+        ========================================================= */
+        const entryScreen = document.getElementById('entry-screen');
+        const cardScreen = document.getElementById('card-screen');
+        const nameForm = document.getElementById('name-form');
+        const nameInput = document.getElementById('name-input');
+        const errorBox = document.getElementById('error-box');
+        const cardIcon = document.getElementById('card-icon');
+        const cardTitle = document.getElementById('card-title');
+        const cardText = document.getElementById('card-text');
+        const cardToast = document.getElementById('card-toast');
+        const fireworkBtn = document.getElementById('firework-btn');
+        const backBtn = document.getElementById('back-btn');
+
+        function normalizeName(value) {
+            return value.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function showGreeting(key) {
+            const data = greetings[key];
+            if (!data) return;
+
+            cardIcon.textContent = data.icon;
+            cardTitle.textContent = data.title;
+            cardText.innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+            cardToast.textContent = data.toast;
+
+            // Скрываем клавиатуру на мобильных устройствах
+            nameInput.blur();
+
+            entryScreen.classList.add('hidden');
+            cardScreen.classList.remove('hidden', 'fade-in');
+            void cardScreen.offsetWidth;
+            cardScreen.classList.add('fade-in');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            burstFireworks(4);
+        }
+
+        nameForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const normalized = normalizeName(nameInput.value);
+            const matchedKey = nameToKey[normalized];
+
+            if (matchedKey) {
+                errorBox.classList.add('hidden');
+                showGreeting(matchedKey);
+            } else {
+                errorBox.classList.remove('hidden');
+                nameInput.classList.remove('shake');
+                void nameInput.offsetWidth;
+                nameInput.classList.add('shake');
+            }
+        });
+
+        nameInput.addEventListener('input', () => {
+            if (!errorBox.classList.contains('hidden')) {
+                errorBox.classList.add('hidden');
+            }
+        });
+
+        backBtn.addEventListener('click', () => {
+            cardScreen.classList.add('hidden');
+            entryScreen.classList.remove('hidden', 'fade-in');
+            void entryScreen.offsetWidth;
+            entryScreen.classList.add('fade-in');
+            nameInput.value = '';
+            errorBox.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        fireworkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            burstFireworks(5);
+        });
+
+        /* =========================================================
+           3. ГИРЛЯНДА И ЗВЁЗДЫ
+        ========================================================= */
+        function buildGarland() {
+            const garland = document.getElementById('garland');
+            const colors = ['bulb-gold', 'bulb-red', 'bulb-emerald', 'bulb-blue'];
+            const count = Math.max(10, Math.floor(window.innerWidth / 42));
+            garland.innerHTML = '';
+
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                bulb.style.animationDelay = `${(i % 4) * 0.45}s`;
+                garland.appendChild(bulb);
+            }
+        }
+
+        function buildStars() {
+            const layer = document.getElementById('stars-layer');
+            layer.innerHTML = '';
+            const count = window.innerWidth < 480 ? 28 : 44;
+
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2.2 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 88}%`;
+                star.style.setProperty('--dur', `${Math.random() * 3 + 2}s`);
+                star.style.animationDelay = `${Math.random() * 4}s`;
+                layer.appendChild(star);
+            }
+        }
+
+        /* =========================================================
+           4. СНЕГОПАД И ИНТЕРАКТИВНЫЙ САЛЮТ (CANVAS)
+        ========================================================= */
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+
+        const snowflakes = [];
+        const sparks = [];
+        const palette = ['#fde047', '#fbbf24', '#34d399', '#60a5fa', '#f87171', '#f472b6', '#ffffff'];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            buildGarland();
+        }
+
+        class Snowflake {
+            constructor(initial = false) {
+                this.reset(initial);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * width;
+                this.y = initial ? Math.random() * height : -10;
+                this.r = Math.random() * 2.5 + 0.8;
+                this.vy = Math.random() * 1.0 + 0.35;
+                this.vx = Math.random() * 0.4 - 0.2;
+                this.alpha = Math.random() * 0.6 + 0.25;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.phase += 0.014;
+                this.x += this.vx + Math.sin(this.phase) * 0.32;
+                this.y += this.vy;
+                if (this.y > height + 10 || this.x < -10 || this.x > width + 10) {
+                    this.reset(false);
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        class Spark {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.8 + 1.4;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.gravity = 0.075;
+                this.friction = 0.96;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.018 + 0.012;
+                this.size = Math.random() * 2.2 + 1.4;
+            }
+            update() {
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(this.alpha, 0);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function launchFirework(x, y) {
+            const tx = x !== undefined ? x : Math.random() * (width * 0.72) + width * 0.14;
+            const ty = y !== undefined ? y : Math.random() * (height * 0.42) + height * 0.12;
+            const c1 = palette[Math.floor(Math.random() * palette.length)];
+            const c2 = palette[Math.floor(Math.random() * palette.length)];
+            const count = width < 480 ? 36 : 48;
+
+            for (let i = 0; i < count; i++) {
+                sparks.push(new Spark(tx, ty, i % 2 === 0 ? c1 : c2));
+            }
+        }
+
+        function burstFireworks(times = 4) {
+            for (let i = 0; i < times; i++) {
+                setTimeout(() => launchFirework(), i * 240);
+            }
+        }
+
+        function initSnow() {
+            snowflakes.length = 0;
+            const count = Math.min(72, Math.max(32, Math.floor(width / 12)));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push(new Snowflake(true));
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < snowflakes.length; i++) {
+                snowflakes[i].update();
+                snowflakes[i].draw();
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const s = sparks[i];
+                s.update();
+                s.draw();
+                if (s.alpha <= 0) sparks.splice(i, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Салют по тапу/клику в любом свободном месте экрана
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('button') && !e.target.closest('input')) {
+                launchFirework(e.clientX, e.clientY);
+            }
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        window.onload = function () {
+            resizeCanvas();
+            buildStars();
+            initSnow();
+            animate();
+        };
+    </script>
+</body>
+</html>
